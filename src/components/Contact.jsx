@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Check, Copy, Download, Mail, Send } from 'lucide-react'
 import { profile } from '../data/portfolio'
-import { InstagramIcon, LinkedInIcon, SmileySticker } from './Doodles'
+import { InstagramIcon, LinkedInIcon, PinterestIcon, SmileySticker } from './Doodles'
 
 export default function Contact() {
   const [copied, setCopied] = useState(false)
@@ -145,6 +145,16 @@ export default function Contact() {
               >
                 <InstagramIcon className="h-3.5 w-3.5" />
                 Instagram ↗
+              </a>
+
+              <a
+                href={profile.pinterestUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink hover:text-coral hover:underline"
+              >
+                <PinterestIcon className="h-3.5 w-3.5" />
+                Pinterest ↗
               </a>
 
               <a

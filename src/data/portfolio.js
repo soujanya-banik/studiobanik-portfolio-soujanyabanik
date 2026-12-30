@@ -40,6 +40,7 @@ export const profile = {
   email: 'studiobanik03@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/soujanya-banik',
   instagramUrl: 'https://www.instagram.com/studiobanik',
+  pinterestUrl: 'https://pin.it/1oAIizyKR',
   resumeUrl: '/Soujanya-Banik-Resume.pdf',
 }
 
@@ -556,6 +557,13 @@ export const socials = [
     href: 'https://www.instagram.com/studiobanik',
     bg: '#ee6396',
     ink: '#191816',
+  },
+  {
+    label: 'Pinterest',
+    id: 'pinterest',
+    href: 'https://pin.it/1oAIizyKR',
+    bg: '#e4573d',
+    ink: '#fffdf8',
   },
   {
     label: 'Email',

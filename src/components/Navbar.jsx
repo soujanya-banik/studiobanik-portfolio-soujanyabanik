@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Download, Menu, X, Mail } from 'lucide-react'
 import { navLinks, profile } from '../data/portfolio'
-import { InstagramIcon, LinkedInIcon } from './Doodles'
+import { InstagramIcon, LinkedInIcon, PinterestIcon } from './Doodles'
 
 export default function Navbar({ page, onNavigate }) {
   const [active, setActive] = useState('#top')
@@ -104,6 +104,17 @@ export default function Navbar({ page, onNavigate }) {
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-pink text-ink transition-transform hover:-translate-y-0.5 hover:-rotate-6"
           >
             <InstagramIcon className="h-4 w-4" />
+          </a>
+
+          <a
+            href={profile.pinterestUrl}
+            target="_blank"
+            rel="noreferrer"
+            title="Pinterest"
+            aria-label="Pinterest"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-coral text-paper transition-transform hover:-translate-y-0.5 hover:rotate-6"
+          >
+            <PinterestIcon className="h-4 w-4" />
           </a>
 
           <a

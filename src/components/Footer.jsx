@@ -1,10 +1,11 @@
 import { ArrowUp, Mail } from 'lucide-react'
 import { navLinks, profile, socials } from '../data/portfolio'
-import { InstagramIcon, LinkedInIcon } from './Doodles'
+import { InstagramIcon, LinkedInIcon, PinterestIcon } from './Doodles'
 
 function SocialGlyph({ id }) {
   if (id === 'linkedin') return <LinkedInIcon className="h-4 w-4" />
   if (id === 'instagram') return <InstagramIcon className="h-4 w-4" />
+  if (id === 'pinterest') return <PinterestIcon className="h-4 w-4" />
   return <Mail className="h-4 w-4" />
 }
 
