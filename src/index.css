@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@theme {
+  /* Sketchbook off-white paper & ink foundation */
+  --color-paper: #faf7f0;
+  --color-paper-warm: #f3ede0;
+  --color-table: #ede2cf;
+  --color-card: #fffdf8;
+  --color-ink: #191816;
+  --color-ink-soft: #4e4a43;
+  --color-rule: #e6dfd0;
+  --color-line: #c9bfae;
+
+  /* Architectural cutting mat — rich classic deep green */
+  --color-mat: #1f5643;
+  --color-mat-deep: #163f31;
+  --color-mat-line: #d4ebdd;
+  --color-zine-red: #d4382f;
+  --color-zine-blue: #1d57c9;
+
+  /* Retro-tech + zine sticker accents */
+  --color-sun: #f6c945;
+  --color-sun-soft: #faebb2;
+  --color-cobalt: #2563eb;
+  --color-cobalt-soft: #b8ccf9;
+  --color-coral: #e4573d;
+  --color-coral-soft: #f7c7bc;
+  --color-mint: #9cdbb2;
+  --color-emerald: #1f8a54;
+  --color-pink: #ee6396;
+  --color-pink-soft: #fbd0df;
+
+  /* Font pairing */
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-sun);
+    color: var(--color-ink);
+  }
+}
+
+/* Subtle horizontal ruled sketchbook paper */
+.sketch-paper {
+  background-color: var(--color-paper);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 35px,
+      rgba(130, 118, 96, 0.11) 35px,
+      rgba(130, 118, 96, 0.11) 36px
+    );
+}
+
+/* Warm tactile paper desk / table surface */
+.warm-table {
+  background-color: var(--color-table);
+  background-image:
+    radial-gradient(rgba(110, 88, 60, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(255, 250, 240, 0.35) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Self-healing deep architectural green cutting mat */
+.arch-mat {
+  background-color: var(--color-mat);
+  background-image:
+    linear-gradient(to right, rgba(212, 235, 221, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 235, 221, 0.25) 1px, transparent 1px),
+    linear-gradient(to right, rgba(212, 235, 221, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 235, 221, 0.1) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  box-shadow:
+    0 20px 44px -16px rgba(25, 24, 22, 0.42),
+    0 6px 0 0 var(--color-mat-deep),
+    0 8px 0 0 #191816;
+}
+
+/* Normal off-white paper, subtly crumpled with gentle natural light */
+.torn-paper {
+  background-color: #faf7f0;
+  background-image:
+    linear-gradient(125deg, rgba(165, 152, 134, 0.07) 0%, transparent 28%, rgba(255, 255, 255, 0.35) 48%, rgba(165, 152, 134, 0.06) 54%, transparent 74%),
+    linear-gradient(32deg, transparent 28%, rgba(160, 148, 130, 0.05) 46%, rgba(255, 255, 255, 0.3) 50%, transparent 60%),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 34px, rgba(130, 118, 96, 0.07) 34px, rgba(130, 118, 96, 0.07) 35px);
+  border-radius: 3px;
+}
+
+/* Warm kraft/grid scrap peeking underneath for layered scrapbook depth */
+.scrapbook-backing {
+  background-color: #dfd0b4;
+  background-image:
+    linear-gradient(to right, rgba(95, 76, 52, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(95, 76, 52, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+  clip-path: polygon(
+    1.5% 3%, 14% 0.8%, 31% 2%, 52% 0.5%, 74% 2%, 91% 0.9%, 98.5% 3.5%,
+    99.2% 28%, 98% 62%, 99% 96%,
+    84% 98.5%, 60% 97%, 35% 99%, 12% 97%, 1% 95.5%,
+    0.6% 64%, 1.8% 32%
+  );
+}
+
+/* Clear glossy cello-tape strip sticking paper directly to the cutting mat */
+.cello-tape {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(240, 246, 244, 0.34) 36%,
+    rgba(255, 255, 255, 0.52) 52%,
+    rgba(224, 234, 230, 0.28) 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 1px solid rgba(25, 24, 22, 0.14);
+  border-left: 1px dashed rgba(255, 255, 255, 0.65);
+  border-right: 1px dashed rgba(255, 255, 255, 0.65);
+  box-shadow: 0 2px 5px rgba(8, 28, 20, 0.22);
+  backdrop-filter: blur(1.5px);
+}
+
+/* Torn cutout label backing strip */
+.torn-strip {
+  clip-path: polygon(
+    2% 10%, 10% 2%, 22% 9%, 36% 1%, 50% 8%, 64% 2%, 78% 9%, 91% 2%, 98% 12%,
+    96% 52%, 99% 88%,
+    89% 97%, 74% 90%, 60% 98%, 45% 91%, 30% 98%, 16% 90%, 4% 97%,
+    1% 56%
+  );
+}
+
+/* Graph-paper sticky note */
+.graph-note {
+  background-color: #fbfaf5;
+  background-image:
+    linear-gradient(to right, rgba(60, 110, 175, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(60, 110, 175, 0.22) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+/* Soft grounded lift for a paper sheet taped to the mat */
+.sheet-shadow {
+  box-shadow:
+    0 16px 32px -12px rgba(14, 34, 27, 0.42),
+    3px 3px 0 0 rgba(25, 24, 22, 0.9);
+}
+
+/* Subtle graph / dot grid for lab & scrapbook areas */
+.dot-paper {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(rgba(25, 24, 22, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Crisp retro offset ink shadow */
+.sketch-shadow {
+  box-shadow: 4px 4px 0 0 #191816;
+}
+
+.sketch-shadow-sm {
+  box-shadow: 2px 2px 0 0 #191816;
+}
+
+.sketch-shadow-lg {
+  box-shadow: 7px 7px 0 0 #191816;
+}
+
+/* Gently organic hand-cut border radii */
+.wobbly-frame {
+  border-radius: 14px 20px 16px 22px / 18px 14px 20px 16px;
+}
+
+.wobbly-pill {
+  border-radius: 12px 18px 14px 16px / 16px 12px 18px 14px;
+}
+
+.highlighter-sun {
+  background: linear-gradient(104deg, transparent 1%, #faebb2 2.5%, #f6c945aa 94%, transparent 98%);
+  padding: 0 0.25em;
+  border-radius: 4px;
+}
+
+.highlighter-mint {
+  background: linear-gradient(100deg, transparent 1%, #c6eed4 2.5%, #9cdbb2bb 93%, transparent 98%);
+  padding: 0 0.25em;
+  border-radius: 4px;
+}
+
+.highlighter-pink {
+  background: linear-gradient(102deg, transparent 1%, #fbd0df 2.5%, #ee639666 94%, transparent 98%);
+  padding: 0 0.25em;
+  border-radius: 4px;
+}
+
+/* Folder tab silhouette for case studies */
+.folder-tab {
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
+}
+
+/* Masking tape strip feel */
+.tape {
+  background: rgba(247, 232, 180, 0.72);
+  border-left: 1px dashed rgba(25, 24, 22, 0.14);
+  border-right: 1px dashed rgba(25, 24, 22, 0.14);
+  box-shadow: 0 1px 2px rgba(25, 24, 22, 0.08);
+  backdrop-filter: blur(1px);
+}
+
+.tape-mint {
+  background: rgba(156, 219, 178, 0.74);
+  border-left: 1px dashed rgba(25, 24, 22, 0.14);
+  border-right: 1px dashed rgba(25, 24, 22, 0.14);
+  box-shadow: 0 1px 2px rgba(25, 24, 22, 0.08);
+}
+
+.tape-blue {
+  background: rgba(184, 204, 249, 0.78);
+  border-left: 1px dashed rgba(25, 24, 22, 0.14);
+  border-right: 1px dashed rgba(25, 24, 22, 0.14);
+  box-shadow: 0 1px 2px rgba(25, 24, 22, 0.08);
+}
+
+.tape-pink {
+  background: rgba(246, 177, 202, 0.75);
+  border-left: 1px dashed rgba(25, 24, 22, 0.14);
+  border-right: 1px dashed rgba(25, 24, 22, 0.14);
+  box-shadow: 0 1px 2px rgba(25, 24, 22, 0.08);
+}
+
+.tape-yellow {
+  background: rgba(246, 201, 69, 0.72);
+  border-left: 1px dashed rgba(25, 24, 22, 0.14);
+  border-right: 1px dashed rgba(25, 24, 22, 0.14);
+  box-shadow: 0 1px 2px rgba(25, 24, 22, 0.08);
+}
+
+/* Postage / retro zine stamp edge */
+.stamp-border {
+  border: 2px dashed rgba(25, 24, 22, 0.6);
+  outline: 2px solid #191816;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .float-slow,
+  .wiggle-hover:hover {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-6px) rotate(calc(var(--r, 0deg) + 1.5deg)); }
+}
+
+.float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.sketch-card-tilt {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+.sketch-card-tilt:hover {
+  transform: rotate(0deg) translateY(-4px) !important;
+  box-shadow: 6px 6px 0 0 #191816;
+}
