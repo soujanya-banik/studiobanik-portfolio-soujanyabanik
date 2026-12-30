@@ -22,6 +22,31 @@ export default function App() {
   const [route, setRoute] = useState(parseHash)
 
   useEffect(() => {
+    const defaultTitle = 'Studio Banik by Soujanya Banik'
+    document.title = defaultTitle
+    let returnTimer = null
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        if (returnTimer) clearTimeout(returnTimer)
+        document.title = 'come back :('
+      } else {
+        document.title = "yay, you're back"
+        if (returnTimer) clearTimeout(returnTimer)
+        returnTimer = setTimeout(() => {
+          document.title = defaultTitle
+        }, 2200)
+      }
+    }
+
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      if (returnTimer) clearTimeout(returnTimer)
+    }
+  }, [])
+
+  useEffect(() => {
     const onHashChange = () => setRoute(parseHash())
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
