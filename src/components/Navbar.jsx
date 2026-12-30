@@ -12,7 +12,7 @@ export default function Navbar({ page, onNavigate }) {
       setActive('#experience')
       return
     }
-    const ids = ['top', 'about', 'projects', 'experience', 'exploration']
+    const ids = ['top', 'about', 'projects', 'art-design', 'experience', 'exploration']
     const onScroll = () => {
       let current = '#top'
       for (const id of ids) {

@@ -190,9 +190,9 @@ export default function Projects() {
                 >
                   <Paperclip className="absolute -top-3 left-3 h-5 w-5 -rotate-12 text-ink/60" />
                   <p className="font-hand text-base font-bold leading-tight text-ink">
-                    {idx === 0
-                      ? '“stories off the textbook.”'
-                      : '“from silicon to sentience.”'}
+                    {project.id === '01'
+                      ? '“art history, ink & form.”'
+                      : '“stories off the textbook.”'}
                   </p>
                 </div>
 
@@ -202,7 +202,7 @@ export default function Projects() {
                   textColor={palette.ink}
                   dotColor={isDark ? '#2563eb' : '#191816'}
                   side={side}
-                  label={idx === 0 ? 'BUILDING NOW · 01' : 'PROJECT 02 · 2026'}
+                  label={project.id === '01' ? 'FEATURED · 01' : 'BUILDING NOW · 02'}
                 />
 
                 {/* Folder body */}
@@ -289,13 +289,13 @@ export default function Projects() {
                           <>
                             <Camera className="h-5 w-5 opacity-65" />
                             <span className="font-mono text-[9.5px] uppercase tracking-wider px-3">
-                              {idx === 0 ? 'off syllabus visual' : 'athneon 2.0 visual'}
+                              {project.id === '01' ? 'art portfolio preview' : `${project.title} visual`}
                             </span>
                           </>
                         )}
                       </div>
                       <p className="mt-2 text-center font-hand text-lg font-bold leading-none text-ink">
-                        {idx === 0 ? 'ep. 01 soon' : 'fest identity'}
+                        {project.id === '01' ? 'art & design ↓' : 'ep. 01 soon'}
                       </p>
                     </div>
                   </div>
@@ -304,7 +304,7 @@ export default function Projects() {
             )
           })}
 
-          {/* Bottom Signal Coral Folder peeking open into All Projects (10) */}
+          {/* Bottom Signal Coral Folder peeking open into All Projects */}
           <div
             onClick={() => setArchiveOpen(true)}
             className="group relative cursor-pointer"
@@ -346,7 +346,7 @@ export default function Projects() {
                     Open the rest of the drawer
                   </h3>
                   <p className="mt-1 text-sm text-[#3a140d]">
-                    Sustainable Packaging Research, Newton&apos;s Fractals, Metamorphic Merch, Future Forward, Art Portfolio &amp; more.
+                    Sustainable Packaging Research, Newton&apos;s Fractals, Athneon 2.0, Metamorphic Merch &amp; LCE Magazine.
                   </p>
                 </div>
               </div>

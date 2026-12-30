@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Projects from './components/Projects'
+import ArtDesign from './components/ArtDesign'
 import ExperiencePreview from './components/ExperiencePreview'
 import ExperiencePage from './components/ExperiencePage'
 import Exploration from './components/Exploration'
@@ -95,6 +96,7 @@ export default function App() {
           <Hero />
           <About />
           <Projects />
+          <ArtDesign />
           <ExperiencePreview
             onOpenExperience={(id) => navigate('experience', '#experience', id || null)}
           />

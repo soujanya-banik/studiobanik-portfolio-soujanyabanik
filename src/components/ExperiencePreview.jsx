@@ -8,13 +8,13 @@ export default function ExperiencePreview({ onOpenExperience }) {
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-soft">
-              03 / Chapters
+              04 / Chapters
             </p>
             <h2 className="mt-2 font-pixel text-4xl font-bold uppercase tracking-tight text-ink sm:text-5xl">
               Experience
             </h2>
             <p className="mt-1.5 font-hand text-2xl text-ink-soft">
-              the short version — open any bar to read the full story
+              A picture is worth a thousand words.
             </p>
           </div>
 

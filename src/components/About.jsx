@@ -62,8 +62,8 @@ export default function About() {
                   className="h-full w-full object-cover object-top"
                 />
               </div>
-              <figcaption className="mt-2 text-center font-hand text-base font-bold leading-none text-ink sm:mt-2.5 sm:text-xl">
-                lgp campus
+              <figcaption className="mt-2 text-center font-hand text-sm font-bold leading-tight text-ink sm:mt-2.5 sm:text-base">
+                at Ashoka University, LGP &apos;26
               </figcaption>
             </figure>
           </div>

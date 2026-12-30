@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Check, Copy, Download, Mail, Send } from 'lucide-react'
 import { profile } from '../data/portfolio'
-import { InstagramIcon, LinkedInIcon, PinterestIcon, SmileySticker } from './Doodles'
+import { InstagramIcon, LinkedInIcon, PinterestIcon } from './Doodles'
+import Smiley3D from './Smiley3D'
 
 export default function Contact() {
   const [copied, setCopied] = useState(false)
@@ -70,8 +71,8 @@ export default function Contact() {
   return (
     <section id="contact" className="border-t-2 border-ink sketch-paper">
       <div className="mx-auto flex max-w-5xl flex-col items-center px-6 py-24 text-center md:py-32">
-        {/* Iconic smiley + LET'S TALK intro */}
-        <SmileySticker className="float-slow h-24 w-24 sm:h-28 sm:w-28" />
+        {/* Interactive 3D rotatable smiley coin + LET'S TALK intro */}
+        <Smiley3D />
 
         <h2 className="mt-6 font-pixel text-5xl font-bold uppercase tracking-tight text-ink sm:text-6xl">
           Let&apos;s Talk

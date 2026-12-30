@@ -155,6 +155,42 @@ export default function ExperiencePage({ focusId, onBackHome }) {
                       alt={`${entry.role} at ${entry.company}`}
                     />
                   </div>
+
+                  {entry.gallery && entry.gallery.length > 0 && (
+                    <div className="mt-6 border-t-2 border-dashed border-ink/25 pt-5">
+                      <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-soft">
+                        Snapshots
+                      </p>
+                      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                        {entry.gallery.map((photo, gIdx) => (
+                          <figure
+                            key={photo.url || gIdx}
+                            className="relative border-2 border-ink bg-white p-1.5 pb-4 shadow-sm"
+                            style={{
+                              transform: `rotate(${gIdx % 2 === 0 ? '-1.6deg' : '1.4deg'})`,
+                            }}
+                          >
+                            <div
+                              className="tape pointer-events-none absolute -top-2 left-1/2 z-10 h-3.5 w-10 -translate-x-1/2"
+                              aria-hidden="true"
+                            />
+                            <div className="aspect-[4/3] overflow-hidden border border-ink/20 bg-paper-warm">
+                              <img
+                                src={photo.url}
+                                alt={photo.caption || `${entry.company} photo ${gIdx + 1}`}
+                                className="h-full w-full object-cover object-top"
+                              />
+                            </div>
+                            {photo.caption && (
+                              <figcaption className="mt-1.5 text-center font-hand text-sm font-bold leading-none text-ink">
+                                {photo.caption}
+                              </figcaption>
+                            )}
+                          </figure>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </li>
               ))}
             </ol>
