@@ -24,7 +24,7 @@ export const profile = {
   aboutHeading: "Hey, what's up?",
   aboutSubline: 'call me Banik (or "Bone-ick", as my friends call me)',
   aboutShort:
-    "I'm a 16-year-old student obsessed with tech, art, math, and building things with genuine intention. I hate staying inside the box, love weird conversations, coffee, badminton, and good rock music — always learning, always exploring.",
+    "I'm a 16 year old high school junior who believes meaningful innovation happens when it serves the people and contexts around it.\n\nI want to understand how history and culture can shape the way we approach contemporary design and technology, and I'm exploring the intersections between the three.\n\nHere's to building cool things!!",
   aboutMotto: 'In Delusional Optimism we trust.',
   portraitUrl: '/images/soujanya-polaroid.jpg',
   education: [

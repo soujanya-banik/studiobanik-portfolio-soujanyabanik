@@ -69,7 +69,7 @@ export default function About() {
 
           {/* Center short handwritten intro + motto + education + stickers */}
           <div className="mx-auto max-w-xl text-center lg:col-span-6">
-            <p className="font-hand text-[clamp(1.65rem,2.5vw,2.1rem)] font-semibold leading-[1.4] text-ink">
+            <p className="whitespace-pre-line font-hand text-[clamp(1.5rem,2.2vw,1.95rem)] font-semibold leading-[1.35] text-ink">
               {profile.aboutShort}
             </p>
 
