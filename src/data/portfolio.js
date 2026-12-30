@@ -26,7 +26,7 @@ export const profile = {
   aboutShort:
     "I'm a 16 year old high school junior who believes meaningful innovation happens when it serves the people and contexts around it.\n\nI want to understand how history and culture can shape the way we approach contemporary design and technology, and I'm exploring the intersections between the three.\n\nHere's to building cool things!!",
   aboutMotto: 'In Delusional Optimism we trust.',
-  portraitUrl: '/images/soujanya-polaroid.jpg',
+  portraitUrl: '/images/soujanya-cafe.jpg',
   education: [
     {
       school: 'The Heritage School, Kolkata',

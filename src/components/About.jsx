@@ -20,23 +20,25 @@ export default function About() {
 
         {/* Phone/Tablet: 2 Polaroids side-by-side above bio; Laptop (lg+): 3-column spread unchanged */}
         <div className="grid grid-cols-2 items-center gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Polaroid (#1 on mobile/tablet, left col on laptop) */}
+          {/* Left Polaroid (#1 on mobile/tablet, left col on laptop) — exact same size as right */}
           <div className="order-1 col-span-1 flex justify-center lg:order-1 lg:col-span-3">
             <figure
-              className="sketch-card-tilt relative w-full max-w-[175px] border-2 border-ink bg-white sketch-shadow sm:max-w-[208px] lg:w-52"
+              className="sketch-card-tilt relative w-full max-w-[175px] border-2 border-ink bg-white p-2 pb-5 sketch-shadow sm:max-w-[208px] sm:p-2.5 sm:pb-6 lg:w-52"
               style={{ transform: 'rotate(-3deg)' }}
             >
               <div
-                className="tape-blue absolute -top-3 left-1/2 z-10 h-5 w-14 -translate-x-1/2 sm:-top-3.5 sm:h-6 sm:w-20"
+                className="tape-blue absolute -top-3 left-1/2 z-10 h-5 w-14 -translate-x-1/2 sm:w-16"
                 style={{ transform: 'translateX(-50%) rotate(2deg)' }}
                 aria-hidden="true"
               />
-              <img
-                src={profile.portraitUrl}
-                alt="Soujanya Banik holding a warm drink at a cafe — Polaroid portrait"
-                className="block h-auto w-full object-cover"
-              />
-              <figcaption className="pointer-events-none absolute bottom-2 left-0 right-0 text-center font-hand text-base font-bold text-ink/90 sm:bottom-3 sm:text-xl">
+              <div className="aspect-[4/4.3] overflow-hidden border border-ink/25 bg-paper-warm">
+                <img
+                  src={profile.portraitUrl}
+                  alt="Soujanya Banik holding a warm drink at a cafe"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+              <figcaption className="mt-2 text-center font-hand text-base font-bold leading-none text-ink sm:mt-2.5 sm:text-xl">
                 banik · kolkata
               </figcaption>
             </figure>
