@@ -23,28 +23,38 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (form.honey) return // ignore spam bots
+
+    // Fallback to a pre-filled email draft if Web3Forms access key isn't configured yet
+    if (!profile.web3formsKey) {
+      const subject = encodeURIComponent(`New note from ${form.name} — Studio Banik`)
+      const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`)
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+      setStatus('success')
+      setForm({ name: '', email: '', message: '', honey: '' })
+      return
+    }
+
     setStatus('sending')
     setErrorMsg('')
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: profile.web3formsKey,
           name: form.name,
           email: form.email,
           message: form.message,
-          _subject: `New note from ${form.name} — Studio Banik`,
-          _replyto: form.email,
-          _template: 'table',
-          _captcha: 'false',
+          subject: `New note from ${form.name} — Studio Banik`,
+          from_name: 'Studio Banik Portfolio',
         }),
       })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok || data.success === 'false' || data.success === false) {
+      if (!res.ok || !data.success) {
         throw new Error(data.message || 'Could not send note right now.')
       }
       setStatus('success')
@@ -173,18 +183,27 @@ export default function Contact() {
                 {status === 'success' ? (
                   <div className="border-2 border-ink bg-card p-5 text-center sketch-shadow-sm">
                     <p className="font-hand text-3xl font-bold text-emerald">
-                      Note sent!
+                      {profile.web3formsKey ? 'Note sent!' : 'Opening your email app!'}
                     </p>
                     <p className="mt-1 text-sm text-ink-soft">
-                      Your message is on its way straight to{' '}
-                      <span className="font-semibold text-ink">{profile.email}</span>.
+                      {profile.web3formsKey ? (
+                        <>
+                          Your message is on its way straight to{' '}
+                          <span className="font-semibold text-ink">{profile.email}</span>.
+                        </>
+                      ) : (
+                        <>
+                          Hit send in your email app to reach{' '}
+                          <span className="font-semibold text-ink">{profile.email}</span>.
+                        </>
+                      )}
                     </p>
                     <button
                       type="button"
                       onClick={() => setStatus('idle')}
                       className="mt-4 cursor-pointer font-mono text-[11px] font-bold uppercase tracking-wider text-ink underline hover:text-cobalt"
                     >
-                      Send another note
+                      Write another note
                     </button>
                   </div>
                 ) : (

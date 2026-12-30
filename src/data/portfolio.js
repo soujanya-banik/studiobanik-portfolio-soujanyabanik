@@ -38,6 +38,7 @@ export const profile = {
     },
   ],
   email: 'studiobanik03@gmail.com',
+  web3formsKey: '',
   linkedinUrl: 'https://www.linkedin.com/in/soujanya-banik',
   instagramUrl: 'https://www.instagram.com/studiobanik',
   pinterestUrl: 'https://pin.it/1oAIizyKR',
