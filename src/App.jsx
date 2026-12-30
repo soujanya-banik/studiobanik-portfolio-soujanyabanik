@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
+import AboutPage from './components/AboutPage'
 import Projects from './components/Projects'
 import ArtDesign from './components/ArtDesign'
 import ExperiencePreview from './components/ExperiencePreview'
@@ -12,6 +13,9 @@ import Footer from './components/Footer'
 
 function parseHash() {
   const hash = window.location.hash || ''
+  if (hash.startsWith('#about-page')) {
+    return { page: 'about', focusId: null }
+  }
   if (hash.startsWith('#experience-page')) {
     const [, focusId] = hash.split('/')
     return { page: 'experience', focusId: focusId || null }
@@ -54,6 +58,11 @@ export default function App() {
   }, [])
 
   const navigate = useCallback((targetPage, sectionHref = '#top', focusId = null) => {
+    if (targetPage === 'about') {
+      window.history.pushState(null, '', '#about-page')
+      setRoute({ page: 'about', focusId: null })
+      return
+    }
     if (targetPage === 'experience') {
       const nextHash = focusId ? `#experience-page/${focusId}` : '#experience-page'
       window.history.pushState(null, '', nextHash)
@@ -86,7 +95,12 @@ export default function App() {
     <div className="min-h-screen bg-paper text-ink">
       <Navbar page={route.page} onNavigate={navigate} />
 
-      {route.page === 'experience' ? (
+      {route.page === 'about' ? (
+        <AboutPage
+          onBackHome={() => navigate('home', '#about')}
+          onOpenExperience={() => navigate('experience')}
+        />
+      ) : route.page === 'experience' ? (
         <ExperiencePage
           focusId={route.focusId}
           onBackHome={() => navigate('home', '#experience')}
@@ -94,7 +108,7 @@ export default function App() {
       ) : (
         <main>
           <Hero />
-          <About />
+          <About onOpenAbout={() => navigate('about')} />
           <Projects />
           <ArtDesign />
           <ExperiencePreview

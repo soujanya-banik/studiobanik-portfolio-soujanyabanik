@@ -1,7 +1,8 @@
+import { ArrowRight } from 'lucide-react'
 import { profile, skillStickers } from '../data/portfolio'
 import { HandUnderline } from './Doodles'
 
-export default function About() {
+export default function About({ onOpenAbout }) {
   return (
     <section id="about" className="border-t-2 border-ink sketch-paper">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
@@ -112,6 +113,20 @@ export default function About() {
                 </span>
               ))}
             </div>
+
+            {/* Small Read more link opening full About Me page */}
+            {onOpenAbout && (
+              <div className="mt-6 flex justify-center">
+                <button
+                  type="button"
+                  onClick={onOpenAbout}
+                  className="group inline-flex cursor-pointer items-center gap-1.5 border-2 border-ink bg-card px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink sketch-shadow-sm transition-all hover:-translate-y-0.5 hover:bg-sun"
+                >
+                  Read more
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -8,6 +8,10 @@ export default function Navbar({ page, onNavigate }) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
+    if (page === 'about') {
+      setActive('#about')
+      return
+    }
     if (page === 'experience') {
       setActive('#experience')
       return
@@ -63,7 +67,9 @@ export default function Navbar({ page, onNavigate }) {
               const isActive =
                 link.route === 'experience'
                   ? page === 'experience'
-                  : page === 'home' && active === link.href
+                  : link.href === '#about' && page === 'about'
+                    ? true
+                    : page === 'home' && active === link.href
               return (
                 <a
                   key={link.href}
@@ -157,7 +163,9 @@ export default function Navbar({ page, onNavigate }) {
               const isActive =
                 link.route === 'experience'
                   ? page === 'experience'
-                  : page === 'home' && active === link.href
+                  : link.href === '#about' && page === 'about'
+                    ? true
+                    : page === 'home' && active === link.href
               return (
                 <a
                   key={link.href}

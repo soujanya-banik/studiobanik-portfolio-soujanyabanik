@@ -61,6 +61,7 @@ export const skillStickers = [
   { label: 'Prototyping', bg: '#2563eb', ink: '#fffdf8', rotate: '1.4deg' },
   { label: 'Mathematics', bg: '#faebb2', ink: '#191816', rotate: '-1deg' },
   { label: 'Computer Science', bg: '#b8ccf9', ink: '#191816', rotate: '1.2deg' },
+  { label: 'Economics', bg: '#1f8a54', ink: '#fffdf8', rotate: '-1.3deg' },
 ]
 
 export const projects = [
