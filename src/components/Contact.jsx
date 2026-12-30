@@ -6,8 +6,9 @@ import { InstagramIcon, LinkedInIcon, SmileySticker } from './Doodles'
 export default function Contact() {
   const [copied, setCopied] = useState(false)
   const [formOpen, setFormOpen] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'success' | 'error'
+  const [errorMsg, setErrorMsg] = useState('')
+  const [form, setForm] = useState({ name: '', email: '', message: '', honey: '' })
 
   const copyEmail = async () => {
     try {
@@ -19,9 +20,41 @@ export default function Contact() {
     }
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSubmitted(true)
+    if (form.honey) return // ignore spam bots
+    setStatus('sending')
+    setErrorMsg('')
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          _subject: `New note from ${form.name} — Studio Banik`,
+          _replyto: form.email,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Could not send note right now.')
+      }
+      setStatus('success')
+      setForm({ name: '', email: '', message: '', honey: '' })
+    } catch (err) {
+      setStatus('error')
+      setErrorMsg(
+        err.message || 'Something went wrong — please try emailing directly.'
+      )
+    }
   }
 
   return (
@@ -86,7 +119,8 @@ export default function Contact() {
                 type="button"
                 onClick={() => {
                   setFormOpen((v) => !v)
-                  setSubmitted(false)
+                  setStatus('idle')
+                  setErrorMsg('')
                 }}
                 className="cursor-pointer font-hand text-2xl font-bold text-ink underline decoration-2 underline-offset-[6px] [text-decoration-skip-ink:auto] hover:text-cobalt"
               >
@@ -123,24 +157,39 @@ export default function Contact() {
               </a>
             </div>
 
-            {/* Quick sketchbook note form */}
+            {/* Quick sketchbook note form — delivers directly to studiobanik03@gmail.com */}
             {formOpen && (
               <div className="mt-8 border-t-2 border-dashed border-ink/40 pt-6 text-left">
-                {submitted ? (
+                {status === 'success' ? (
                   <div className="border-2 border-ink bg-card p-5 text-center sketch-shadow-sm">
                     <p className="font-hand text-3xl font-bold text-emerald">
-                      Note saved locally!
+                      Note sent!
                     </p>
                     <p className="mt-1 text-sm text-ink-soft">
-                      Connect this form to Formspree/Resend later, or email directly at{' '}
-                      <a href={`mailto:${profile.email}`} className="font-semibold text-ink underline">
-                        {profile.email}
-                      </a>
-                      .
+                      Your message is on its way straight to{' '}
+                      <span className="font-semibold text-ink">{profile.email}</span>.
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => setStatus('idle')}
+                      className="mt-4 cursor-pointer font-mono text-[11px] font-bold uppercase tracking-wider text-ink underline hover:text-cobalt"
+                    >
+                      Send another note
+                    </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
+                    {/* Invisible anti-spam honeypot */}
+                    <input
+                      type="text"
+                      name="_honey"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={form.honey}
+                      onChange={(e) => setForm({ ...form, honey: e.target.value })}
+                      className="hidden"
+                      aria-hidden="true"
+                    />
                     <div className="grid gap-4 sm:grid-cols-2">
                       <label className="block">
                         <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-ink">
@@ -182,12 +231,21 @@ export default function Contact() {
                         className="mt-1 w-full border-2 border-ink bg-card px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cobalt"
                       />
                     </label>
+                    {status === 'error' && (
+                      <p className="border-2 border-ink bg-coral-soft px-3 py-2 text-xs font-medium text-ink">
+                        {errorMsg}{' '}
+                        <a href={`mailto:${profile.email}`} className="font-bold underline">
+                          Email directly
+                        </a>
+                      </p>
+                    )}
                     <button
                       type="submit"
-                      className="inline-flex cursor-pointer items-center gap-2 border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-paper sketch-shadow-sm hover:bg-cobalt"
+                      disabled={status === 'sending'}
+                      className="inline-flex cursor-pointer items-center gap-2 border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-paper sketch-shadow-sm transition-colors hover:bg-cobalt disabled:cursor-wait disabled:opacity-70"
                     >
                       <Send className="h-3.5 w-3.5" />
-                      Send Note
+                      {status === 'sending' ? 'Sending...' : 'Send Note'}
                     </button>
                   </form>
                 )}
