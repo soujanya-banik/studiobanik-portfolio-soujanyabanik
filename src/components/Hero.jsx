@@ -1,34 +1,9 @@
-import { useState } from 'react'
-import { ArrowDown, RotateCcw } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { profile } from '../data/portfolio'
-import DraggableArtifact from './DraggableArtifact'
 
 const topTicks = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]
 
-const INITIAL_Z = {
-  kid: 22,
-  friends: 23,
-}
-
 export default function Hero() {
-  const [zCounter, setZCounter] = useState(30)
-  const [zOrder, setZOrder] = useState(INITIAL_Z)
-  const [moved, setMoved] = useState(false)
-  const [resetSignal, setResetSignal] = useState(0)
-
-  const bringToFront = (id) => {
-    const next = zCounter + 1
-    setZCounter(next)
-    setZOrder((prev) => ({ ...prev, [id]: next }))
-    setMoved(true)
-  }
-
-  const handleResetDesk = () => {
-    setResetSignal((n) => n + 1)
-    setZOrder(INITIAL_Z)
-    setMoved(false)
-  }
-
   return (
     <section
       id="top"
@@ -81,24 +56,6 @@ export default function Hero() {
           <span>Grid 10mm</span>
         </div>
 
-        {/* Center-bottom drag hint / Reset desk button */}
-        <div className="absolute bottom-3 left-1/2 z-50 hidden -translate-x-1/2 items-center gap-2 lg:flex">
-          {moved ? (
-            <button
-              type="button"
-              onClick={handleResetDesk}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-ink bg-sun px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-ink sketch-shadow-sm transition-colors hover:bg-card"
-            >
-              <RotateCcw className="h-3 w-3" />
-              Reset desk
-            </button>
-          ) : (
-            <span className="pointer-events-none font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-mat-line/70">
-              drag the polaroids around
-            </span>
-          )}
-        </div>
-
         {/* Bottom-right mat scale */}
         <div
           className="pointer-events-none absolute bottom-3 right-7 hidden font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-mat-line/75 sm:block"
@@ -106,64 +63,6 @@ export default function Hero() {
         >
           Scale 1:1 · cm
         </div>
-
-        {/* Real Draggable Polaroid #1: Baby Soujanya ("little banik") */}
-        <DraggableArtifact
-          label="Drag childhood Polaroid"
-          initialRotate={-6}
-          zIndex={zOrder.kid}
-          onFocus={() => bringToFront('kid')}
-          resetSignal={resetSignal}
-          className="absolute left-7 top-[23%] hidden lg:block xl:left-14"
-        >
-          <figure className="w-44 border-2 border-ink bg-white p-2 pb-6 sheet-shadow xl:w-48">
-            <div
-              className="tape-yellow pointer-events-none absolute -top-3 left-1/2 h-5 w-16 -translate-x-1/2"
-              style={{ transform: 'translateX(-50%) rotate(4deg)' }}
-              aria-hidden="true"
-            />
-            <div className="aspect-[4/4.3] overflow-hidden border border-ink/25 bg-paper-warm">
-              <img
-                src="/images/little-banik.jpg"
-                alt="Little Soujanya in a red saree at her childhood ceremony"
-                draggable="false"
-                className="h-full w-full select-none object-cover object-top"
-              />
-            </div>
-            <figcaption className="mt-2 text-center font-hand text-lg font-bold leading-none text-ink">
-              little banik
-            </figcaption>
-          </figure>
-        </DraggableArtifact>
-
-        {/* Real Draggable Polaroid #2: Pujo night with friends ("the chaotic crew") */}
-        <DraggableArtifact
-          label="Drag me and friends Polaroid"
-          initialRotate={5}
-          zIndex={zOrder.friends}
-          onFocus={() => bringToFront('friends')}
-          resetSignal={resetSignal}
-          className="absolute bottom-14 right-7 hidden lg:block xl:bottom-14 xl:right-14"
-        >
-          <figure className="w-48 border-2 border-ink bg-white p-2 pb-6 sheet-shadow xl:w-52">
-            <div
-              className="tape-blue pointer-events-none absolute -top-3 left-1/2 h-5 w-16 -translate-x-1/2"
-              style={{ transform: 'translateX(-50%) rotate(-3deg)' }}
-              aria-hidden="true"
-            />
-            <div className="aspect-[4/3] overflow-hidden border border-ink/25 bg-paper-warm">
-              <img
-                src="/images/chaotic-crew.jpg"
-                alt="Soujanya smiling with friends under Pujo night lights"
-                draggable="false"
-                className="h-full w-full select-none object-cover object-center"
-              />
-            </div>
-            <figcaption className="mt-2 text-center font-hand text-lg font-bold leading-none text-ink">
-              the chaotic crew
-            </figcaption>
-          </figure>
-        </DraggableArtifact>
 
         {/* CENTER: Normal off-white slightly crumpled paper + two masking tapes */}
         <div
