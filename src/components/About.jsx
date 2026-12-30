@@ -1,37 +1,12 @@
-import { Camera } from 'lucide-react'
 import { profile, skillStickers } from '../data/portfolio'
 import { HandUnderline } from './Doodles'
-
-function PhotoSlotPolaroid({ label, caption, tapeClass, rotate, className = '' }) {
-  return (
-    <figure
-      className={`sketch-card-tilt relative border-2 border-ink bg-card p-2.5 pb-6 sketch-shadow ${className}`}
-      style={{ transform: `rotate(${rotate})` }}
-    >
-      <div
-        className={`${tapeClass} absolute -top-3 left-1/2 h-5 w-16 -translate-x-1/2`}
-        style={{ transform: 'translateX(-50%) rotate(2deg)' }}
-        aria-hidden="true"
-      />
-      <div className="flex aspect-[4/4.3] flex-col items-center justify-center gap-1.5 border-2 border-ink bg-paper-warm px-2 text-center text-ink-soft">
-        <Camera className="h-5 w-5 opacity-70" />
-        <span className="font-mono text-[10px] uppercase tracking-wider">
-          {label}
-        </span>
-      </div>
-      <figcaption className="mt-2.5 text-center font-hand text-lg font-semibold text-ink">
-        {caption}
-      </figcaption>
-    </figure>
-  )
-}
 
 export default function About() {
   return (
     <section id="about" className="border-t-2 border-ink sketch-paper">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
         {/* Two-line calm heading */}
-        <div className="mb-12 flex flex-col items-center text-center">
+        <div className="mb-10 flex flex-col items-center text-center md:mb-12">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-soft">
             01 / About Me
           </p>
@@ -43,16 +18,16 @@ export default function About() {
           </p>
         </div>
 
-        {/* Airy 3-column spread (bottom 4-polaroid strip removed) */}
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          {/* Left column: Real Polaroid portrait */}
-          <div className="flex justify-center lg:col-span-3">
+        {/* Phone/Tablet: 2 Polaroids side-by-side above bio; Laptop (lg+): 3-column spread unchanged */}
+        <div className="grid grid-cols-2 items-center gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left Polaroid (#1 on mobile/tablet, left col on laptop) */}
+          <div className="order-1 col-span-1 flex justify-center lg:order-1 lg:col-span-3">
             <figure
-              className="sketch-card-tilt relative w-52 border-2 border-ink bg-white sketch-shadow"
+              className="sketch-card-tilt relative w-full max-w-[175px] border-2 border-ink bg-white sketch-shadow sm:max-w-[208px] lg:w-52"
               style={{ transform: 'rotate(-3deg)' }}
             >
               <div
-                className="tape-blue absolute -top-3.5 left-1/2 z-10 h-6 w-20 -translate-x-1/2"
+                className="tape-blue absolute -top-3 left-1/2 z-10 h-5 w-14 -translate-x-1/2 sm:-top-3.5 sm:h-6 sm:w-20"
                 style={{ transform: 'translateX(-50%) rotate(2deg)' }}
                 aria-hidden="true"
               />
@@ -61,14 +36,38 @@ export default function About() {
                 alt="Soujanya Banik holding a warm drink at a cafe — Polaroid portrait"
                 className="block h-auto w-full object-cover"
               />
-              <figcaption className="pointer-events-none absolute bottom-3 left-0 right-0 text-center font-hand text-xl font-bold text-ink/90">
+              <figcaption className="pointer-events-none absolute bottom-2 left-0 right-0 text-center font-hand text-base font-bold text-ink/90 sm:bottom-3 sm:text-xl">
                 banik · kolkata
               </figcaption>
             </figure>
           </div>
 
-          {/* Center short handwritten intro + motto + education + stickers */}
-          <div className="mx-auto max-w-xl text-center lg:col-span-6">
+          {/* Right Polaroid (#2 side-by-side on mobile/tablet, right col on laptop) */}
+          <div className="order-2 col-span-1 flex justify-center lg:order-3 lg:col-span-3">
+            <figure
+              className="sketch-card-tilt relative w-full max-w-[175px] border-2 border-ink bg-white p-2 pb-5 sketch-shadow sm:max-w-[208px] sm:p-2.5 sm:pb-6 lg:w-52"
+              style={{ transform: 'rotate(2.6deg)' }}
+            >
+              <div
+                className="tape-yellow absolute -top-3 left-1/2 z-10 h-5 w-14 -translate-x-1/2 sm:w-16"
+                style={{ transform: 'translateX(-50%) rotate(2deg)' }}
+                aria-hidden="true"
+              />
+              <div className="aspect-[4/4.3] overflow-hidden border border-ink/25 bg-paper-warm">
+                <img
+                  src="/images/lodha-campus.jpg"
+                  alt="Soujanya smiling on campus wearing her Lodha Genius Programme lanyard"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+              <figcaption className="mt-2 text-center font-hand text-base font-bold leading-none text-ink sm:mt-2.5 sm:text-xl">
+                lgp campus
+              </figcaption>
+            </figure>
+          </div>
+
+          {/* Center bio + motto + education + stickers (below photos on mobile/tablet, middle col on laptop) */}
+          <div className="order-3 col-span-2 mx-auto max-w-xl text-center lg:order-2 lg:col-span-6">
             <p className="whitespace-pre-line font-hand text-[clamp(1.5rem,2.2vw,1.95rem)] font-semibold leading-[1.35] text-ink">
               {profile.aboutShort}
             </p>
@@ -111,30 +110,6 @@ export default function About() {
                 </span>
               ))}
             </div>
-          </div>
-
-          {/* Right column: Second real portrait Polaroid */}
-          <div className="flex justify-center lg:col-span-3">
-            <figure
-              className="sketch-card-tilt relative w-52 border-2 border-ink bg-white p-2.5 pb-6 sketch-shadow"
-              style={{ transform: 'rotate(2.6deg)' }}
-            >
-              <div
-                className="tape-yellow absolute -top-3 left-1/2 z-10 h-5 w-16 -translate-x-1/2"
-                style={{ transform: 'translateX(-50%) rotate(2deg)' }}
-                aria-hidden="true"
-              />
-              <div className="aspect-[4/4.3] overflow-hidden border border-ink/25 bg-paper-warm">
-                <img
-                  src="/images/lodha-campus.jpg"
-                  alt="Soujanya smiling on campus wearing her Lodha Genius Programme lanyard"
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-              <figcaption className="mt-2.5 text-center font-hand text-xl font-bold leading-none text-ink">
-                lgp campus
-              </figcaption>
-            </figure>
           </div>
         </div>
       </div>
