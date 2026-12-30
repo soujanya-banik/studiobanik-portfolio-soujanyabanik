@@ -20,8 +20,8 @@ export default function About() {
 
         {/* Phone/Tablet: 2 Polaroids side-by-side above bio; Laptop (lg+): 3-column spread unchanged */}
         <div className="grid grid-cols-2 items-center gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Polaroid (#1 on mobile/tablet, left col on laptop) — exact same size as right */}
-          <div className="order-1 col-span-1 flex justify-center lg:order-1 lg:col-span-3">
+          {/* Left Polaroid (#1 on mobile/tablet, slightly higher on laptop) */}
+          <div className="order-1 col-span-1 flex justify-center lg:order-1 lg:col-span-3 lg:self-start lg:-mt-6">
             <figure
               className="sketch-card-tilt relative w-full max-w-[175px] border-2 border-ink bg-white p-2 pb-5 sketch-shadow sm:max-w-[208px] sm:p-2.5 sm:pb-6 lg:w-52"
               style={{ transform: 'rotate(-3deg)' }}
