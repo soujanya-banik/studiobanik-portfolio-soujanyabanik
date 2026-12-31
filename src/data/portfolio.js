@@ -50,7 +50,7 @@ export const navLinks = [
   { label: 'About', href: '#about', route: 'home' },
   { label: 'Projects', href: '#projects', route: 'home' },
   { label: 'Art & Design', href: '#art-design', route: 'home' },
-  { label: 'Experience', href: '#experience', route: 'experience' },
+  { label: 'Experience', href: '#experience', route: 'home' },
   { label: 'Exploration', href: '#exploration', route: 'home' },
 ]
 
@@ -502,6 +502,16 @@ export const experience = [
     photoUrl: '/images/lodha-campus.jpg',
     photoPortrait: true,
     photoCaption: 'lgp 2026',
+    gallery: [
+      { url: '/images/lgp/lgp-certificate.jpg', caption: "lgp '26 certificate", objectPos: 'object-top' },
+      { url: '/images/lodha-campus.jpg', caption: 'at ashoka campus', objectPos: 'object-top' },
+      { url: '/images/lgp/lgp-friends-night.jpg', caption: 'late night crew', objectPos: 'object-center' },
+      { url: '/images/lgp/lgp-cohort-1.jpg', caption: 'the whole cohort', objectPos: 'object-center' },
+      { url: '/images/lgp/lgp-moon.jpg', caption: 'moon via telescope', objectPos: 'object-center' },
+      { url: '/images/lgp/lgp-telescope.jpg', caption: 'stargazing night', objectPos: 'object-center' },
+      { url: '/images/lgp/lgp-campus-rain.jpg', caption: 'rainy ashoka', objectPos: 'object-center' },
+      { url: '/images/lgp/lgp-cohort-2.jpg', caption: 'math cohort', objectPos: 'object-center' },
+    ],
     summary:
       'Selected to the highly competitive Lodha Genius Programme, specializing in Applied Mathematics.',
     bullets: [

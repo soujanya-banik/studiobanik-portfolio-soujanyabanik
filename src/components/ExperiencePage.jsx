@@ -1,7 +1,103 @@
-import { useEffect } from 'react'
-import { ArrowLeft, Award, Camera } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowLeft, ArrowRight, Award, Camera } from 'lucide-react'
 import { awards, experience, leadership, skillGroups } from '../data/portfolio'
 import { HandUnderline } from './Doodles'
+
+const STACK_OFFSETS = [
+  { rotate: -1.5, x: 0, y: 0 },
+  { rotate: 5.5, x: 10, y: 5 },
+  { rotate: -6, x: -9, y: 7 },
+  { rotate: 3, x: 6, y: 11 },
+]
+
+function PhotoStack({ gallery, altPrefix }) {
+  const [topIndex, setTopIndex] = useState(0)
+  const total = gallery.length
+
+  const nextPhoto = () => setTopIndex((prev) => (prev + 1) % total)
+  const prevPhoto = () => setTopIndex((prev) => (prev - 1 + total) % total)
+
+  // Render up to 4 cards visually in the stack (back to front)
+  const visibleCount = Math.min(4, total)
+  const layers = []
+  for (let depth = visibleCount - 1; depth >= 0; depth -= 1) {
+    const photoIdx = (topIndex + depth) % total
+    layers.push({ photo: gallery[photoIdx], depth, photoIdx })
+  }
+
+  return (
+    <div className="mt-5 flex w-full flex-col items-center sm:mt-0 sm:w-56 sm:shrink-0">
+      {/* Interactive fanned Polaroid deck — click top photo to shuffle to next */}
+      <button
+        type="button"
+        onClick={nextPhoto}
+        aria-label={`Next photo (${topIndex + 1} of ${total})`}
+        className="group relative h-[260px] w-[205px] cursor-pointer focus:outline-none"
+      >
+        {layers.map(({ photo, depth, photoIdx }) => {
+          const offset = STACK_OFFSETS[depth] || STACK_OFFSETS[3]
+          const isTop = depth === 0
+          return (
+            <figure
+              key={`${photo.url}-${photoIdx}`}
+              className="absolute inset-0 border-2 border-ink bg-white p-2 pb-7 shadow-[0_12px_22px_-10px_rgba(25,24,22,0.42)] transition-all duration-300 ease-out"
+              style={{
+                zIndex: visibleCount - depth,
+                transform: `translate(${offset.x}px, ${offset.y}px) rotate(${offset.rotate}deg)`,
+              }}
+            >
+              {isTop && (
+                <div
+                  className="tape pointer-events-none absolute -top-2.5 left-1/2 z-20 h-4 w-12 -translate-x-1/2"
+                  style={{ transform: 'translateX(-50%) rotate(-2deg)' }}
+                  aria-hidden="true"
+                />
+              )}
+              <div className="aspect-[4/4.2] w-full overflow-hidden border border-ink/20 bg-paper-warm">
+                <img
+                  src={photo.url}
+                  alt={photo.caption || `${altPrefix} photo ${photoIdx + 1}`}
+                  className={`h-full w-full object-cover ${photo.objectPos || 'object-top'}`}
+                />
+              </div>
+              {photo.caption && (
+                <figcaption className="mt-2 truncate text-center font-hand text-base font-bold leading-none text-ink">
+                  {photo.caption}
+                </figcaption>
+              )}
+            </figure>
+          )
+        })}
+      </button>
+
+      {/* Clean minimal flip controls underneath */}
+      <div className="mt-5 flex items-center gap-3">
+        <button
+          type="button"
+          onClick={prevPhoto}
+          aria-label="Previous photo"
+          className="flex h-7 w-7 cursor-pointer items-center justify-center border-2 border-ink bg-card text-ink transition-colors hover:bg-sun"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+        </button>
+        <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-ink-soft">
+          {topIndex + 1} / {total}
+        </span>
+        <button
+          type="button"
+          onClick={nextPhoto}
+          aria-label="Next photo"
+          className="flex h-7 w-7 cursor-pointer items-center justify-center border-2 border-ink bg-card text-ink transition-colors hover:bg-sun"
+        >
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
+      </div>
+      <span className="mt-1 font-mono text-[9px] uppercase tracking-wider text-ink-soft/80">
+        tap stack to flip
+      </span>
+    </div>
+  )
+}
 
 function ExperiencePhotoSlot({ photoUrl, photoLabel, photoPortrait, photoCaption, alt }) {
   return (
@@ -147,50 +243,21 @@ export default function ExperiencePage({ focusId, onBackHome }) {
                       )}
                     </div>
 
-                    <ExperiencePhotoSlot
-                      photoUrl={entry.photoUrl}
-                      photoLabel={entry.photoLabel}
-                      photoPortrait={entry.photoPortrait}
-                      photoCaption={entry.photoCaption}
-                      alt={`${entry.role} at ${entry.company}`}
-                    />
+                    {entry.gallery && entry.gallery.length > 0 ? (
+                      <PhotoStack
+                        gallery={entry.gallery}
+                        altPrefix={`${entry.role} at ${entry.company}`}
+                      />
+                    ) : (
+                      <ExperiencePhotoSlot
+                        photoUrl={entry.photoUrl}
+                        photoLabel={entry.photoLabel}
+                        photoPortrait={entry.photoPortrait}
+                        photoCaption={entry.photoCaption}
+                        alt={`${entry.role} at ${entry.company}`}
+                      />
+                    )}
                   </div>
-
-                  {entry.gallery && entry.gallery.length > 0 && (
-                    <div className="mt-6 border-t-2 border-dashed border-ink/25 pt-5">
-                      <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-soft">
-                        Snapshots
-                      </p>
-                      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-                        {entry.gallery.map((photo, gIdx) => (
-                          <figure
-                            key={photo.url || gIdx}
-                            className="relative border-2 border-ink bg-white p-1.5 pb-4 shadow-sm"
-                            style={{
-                              transform: `rotate(${gIdx % 2 === 0 ? '-1.6deg' : '1.4deg'})`,
-                            }}
-                          >
-                            <div
-                              className="tape pointer-events-none absolute -top-2 left-1/2 z-10 h-3.5 w-10 -translate-x-1/2"
-                              aria-hidden="true"
-                            />
-                            <div className="aspect-[4/3] overflow-hidden border border-ink/20 bg-paper-warm">
-                              <img
-                                src={photo.url}
-                                alt={photo.caption || `${entry.company} photo ${gIdx + 1}`}
-                                className="h-full w-full object-cover object-top"
-                              />
-                            </div>
-                            {photo.caption && (
-                              <figcaption className="mt-1.5 text-center font-hand text-sm font-bold leading-none text-ink">
-                                {photo.caption}
-                              </figcaption>
-                            )}
-                          </figure>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                 </li>
               ))}
             </ol>

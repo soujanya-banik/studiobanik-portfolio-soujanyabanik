@@ -290,3 +290,14 @@
   transform: rotate(0deg) translateY(-4px) !important;
   box-shadow: 6px 6px 0 0 #191816;
 }
+
+/* Hero mat Polaroids: hidden on phones & tablets (portrait & landscape), shown on laptop/desktop */
+.mat-polaroid {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .mat-polaroid {
+    display: block;
+  }
+}

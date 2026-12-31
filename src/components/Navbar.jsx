@@ -85,9 +85,11 @@ export default function Navbar({ page, onNavigate }) {
                       ? true
                       : link.href === '#art-design' && page === 'art-design'
                       ? true
-                      : link.href === '#exploration' && page === 'exploration'
+                      : link.href === '#experience' && page === 'experience'
                         ? true
-                        : page === 'home' && active === link.href
+                        : link.href === '#exploration' && page === 'exploration'
+                          ? true
+                          : page === 'home' && active === link.href
               return (
                 <a
                   key={link.href}
@@ -187,9 +189,11 @@ export default function Navbar({ page, onNavigate }) {
                       ? true
                       : link.href === '#art-design' && page === 'art-design'
                       ? true
-                      : link.href === '#exploration' && page === 'exploration'
+                      : link.href === '#experience' && page === 'experience'
                         ? true
-                        : page === 'home' && active === link.href
+                        : link.href === '#exploration' && page === 'exploration'
+                          ? true
+                          : page === 'home' && active === link.href
               return (
                 <a
                   key={link.href}
