@@ -601,6 +601,10 @@ export const experience = [
 
 export const leadership = [
   { role: 'President', org: 'Future Forward Club (2026–27)' },
+  {
+    role: 'Creative Director',
+    org: 'Athneon 2.0 · Inter-School Technology Fest · 500+ participants · ₹5 lakh+ worth of prizes (2026)',
+  },
   { role: 'Design Head', org: 'PRfect PR Club · 30k+ monthly reach' },
   { role: 'Design Head', org: 'Mind Matters (M2) Psychology Club' },
   { role: 'Vice Captain', org: 'St. Michael House · 200+ students' },
