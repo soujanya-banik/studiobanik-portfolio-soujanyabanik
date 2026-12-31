@@ -4,10 +4,13 @@ import Hero from './components/Hero'
 import About from './components/About'
 import AboutPage from './components/AboutPage'
 import Projects from './components/Projects'
+import ProjectsPage from './components/ProjectsPage'
 import ArtDesign from './components/ArtDesign'
+import ArtDesignPage from './components/ArtDesignPage'
 import ExperiencePreview from './components/ExperiencePreview'
 import ExperiencePage from './components/ExperiencePage'
 import Exploration from './components/Exploration'
+import ExplorationPage from './components/ExplorationPage'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
@@ -15,6 +18,15 @@ function parseHash() {
   const hash = window.location.hash || ''
   if (hash.startsWith('#about-page')) {
     return { page: 'about', focusId: null }
+  }
+  if (hash.startsWith('#projects-page')) {
+    return { page: 'projects', focusId: null }
+  }
+  if (hash.startsWith('#art-design-page')) {
+    return { page: 'art-design', focusId: null }
+  }
+  if (hash.startsWith('#exploration-page')) {
+    return { page: 'exploration', focusId: null }
   }
   if (hash.startsWith('#experience-page')) {
     const [, focusId] = hash.split('/')
@@ -63,6 +75,21 @@ export default function App() {
       setRoute({ page: 'about', focusId: null })
       return
     }
+    if (targetPage === 'projects') {
+      window.history.pushState(null, '', '#projects-page')
+      setRoute({ page: 'projects', focusId: null })
+      return
+    }
+    if (targetPage === 'art-design') {
+      window.history.pushState(null, '', '#art-design-page')
+      setRoute({ page: 'art-design', focusId: null })
+      return
+    }
+    if (targetPage === 'exploration') {
+      window.history.pushState(null, '', '#exploration-page')
+      setRoute({ page: 'exploration', focusId: null })
+      return
+    }
     if (targetPage === 'experience') {
       const nextHash = focusId ? `#experience-page/${focusId}` : '#experience-page'
       window.history.pushState(null, '', nextHash)
@@ -100,6 +127,18 @@ export default function App() {
           onBackHome={() => navigate('home', '#about')}
           onOpenExperience={() => navigate('experience')}
         />
+      ) : route.page === 'projects' ? (
+        <ProjectsPage
+          onBackHome={() => navigate('home', '#projects')}
+        />
+      ) : route.page === 'art-design' ? (
+        <ArtDesignPage
+          onBackHome={() => navigate('home', '#art-design')}
+        />
+      ) : route.page === 'exploration' ? (
+        <ExplorationPage
+          onBackHome={() => navigate('home', '#exploration')}
+        />
       ) : route.page === 'experience' ? (
         <ExperiencePage
           focusId={route.focusId}
@@ -109,12 +148,12 @@ export default function App() {
         <main>
           <Hero />
           <About onOpenAbout={() => navigate('about')} />
-          <Projects />
-          <ArtDesign />
+          <Projects onOpenAllProjects={() => navigate('projects')} />
+          <ArtDesign onOpenArtPage={() => navigate('art-design')} />
           <ExperiencePreview
             onOpenExperience={(id) => navigate('experience', '#experience', id || null)}
           />
-          <Exploration />
+          <Exploration onOpenLibrary={() => navigate('exploration')} />
           <Contact />
         </main>
       )}

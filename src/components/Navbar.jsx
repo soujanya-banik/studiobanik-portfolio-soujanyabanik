@@ -12,6 +12,18 @@ export default function Navbar({ page, onNavigate }) {
       setActive('#about')
       return
     }
+    if (page === 'projects') {
+      setActive('#projects')
+      return
+    }
+    if (page === 'art-design') {
+      setActive('#art-design')
+      return
+    }
+    if (page === 'exploration') {
+      setActive('#exploration')
+      return
+    }
     if (page === 'experience') {
       setActive('#experience')
       return
@@ -69,7 +81,13 @@ export default function Navbar({ page, onNavigate }) {
                   ? page === 'experience'
                   : link.href === '#about' && page === 'about'
                     ? true
-                    : page === 'home' && active === link.href
+                    : link.href === '#projects' && page === 'projects'
+                      ? true
+                      : link.href === '#art-design' && page === 'art-design'
+                      ? true
+                      : link.href === '#exploration' && page === 'exploration'
+                        ? true
+                        : page === 'home' && active === link.href
               return (
                 <a
                   key={link.href}
@@ -165,7 +183,13 @@ export default function Navbar({ page, onNavigate }) {
                   ? page === 'experience'
                   : link.href === '#about' && page === 'about'
                     ? true
-                    : page === 'home' && active === link.href
+                    : link.href === '#projects' && page === 'projects'
+                      ? true
+                      : link.href === '#art-design' && page === 'art-design'
+                      ? true
+                      : link.href === '#exploration' && page === 'exploration'
+                        ? true
+                        : page === 'home' && active === link.href
               return (
                 <a
                   key={link.href}

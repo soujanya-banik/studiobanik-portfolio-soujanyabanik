@@ -23,7 +23,7 @@ export default function ExperiencePreview({ onOpenExperience }) {
             onClick={() => onOpenExperience()}
             className="inline-flex cursor-pointer items-center gap-2 self-start border-2 border-ink bg-sun px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink sketch-shadow-sm transition-transform hover:-translate-y-0.5 sm:self-auto"
           >
-            Full Experience Page
+            Read More
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
